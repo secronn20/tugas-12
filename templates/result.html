@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="card shadow-lg border-0 p-5">
+
+<h2 class="text-center">
+
+Hasil Prediksi
+
+</h2>
+
+<hr>
+
+<div class="text-center">
+
+<img
+
+src="{{ url_for('static', filename='uploads/' + image) }}"
+
+class="result-image">
+
+</div>
+
+<h2 class="text-center mt-4 text-success">
+
+{{ label }}
+
+</h2>
+
+<div class="progress mt-4" style="height:30px;">
+
+<div
+
+class="progress-bar progress-bar-striped progress-bar-animated"
+
+style="width: {{ confidence }}%;">
+
+{{ confidence }}%
+
+</div>
+
+</div>
+
+<div class="alert alert-info mt-4">
+
+<b>Model :</b> Xception Transfer Learning
+
+<br>
+
+<b>Confidence :</b>
+
+{{ confidence }} %
+
+</div>
+
+<div class="text-center">
+
+<a href="/" class="btn btn-success">
+
+Prediksi Lagi
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
